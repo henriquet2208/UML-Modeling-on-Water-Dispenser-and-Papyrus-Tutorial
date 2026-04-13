@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="elevator" nsURI="http://www.example.org/elevator" nsPrefix="elevator">
+  <eClassifiers xsi:type="ecore:EClass" name="Elevador">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="estado" upperBound="-1"
+        eType="#//Estado" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="estadoInicial" lowerBound="1"
+        eType="#//Estado"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="evento" upperBound="-1"
+        eType="#//Evento" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="transição" upperBound="-1"
+        eType="#//Transição" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Evento">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Estado">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Transição">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="evento" eType="#//Evento"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="origem" lowerBound="1"
+        eType="#//Estado"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="destino" lowerBound="1"
+        eType="#//Estado"/>
+  </eClassifiers>
+</ecore:EPackage>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/MaquinaMoore/src-gen" creationIcons="false" editDirectory="/MaquinaMoore.edit/src-gen"
+    editorDirectory="/MaquinaMoore.editor/src-gen" modelPluginID="MaquinaMoore" modelName="MaquinaMoore"
+    rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" codeFormatting="true"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="17.0" copyrightFields="false"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>maquinaMoore.ecore</foreignModel>
+  <testsDirectory xsi:nil="true"/>
+  <genPackages prefix="MaquinaMoore" disposableProviderFactory="true" ecorePackage="maquinaMoore.ecore#/">
+    <genClasses ecoreClass="maquinaMoore.ecore#//Moore">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference maquinaMoore.ecore#//Moore/evento"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference maquinaMoore.ecore#//Moore/estado"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference maquinaMoore.ecore#//Moore/estadoInicial"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference maquinaMoore.ecore#//Moore/transicao"/>
+    </genClasses>
+    <genClasses ecoreClass="maquinaMoore.ecore#//Estado">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute maquinaMoore.ecore#//Estado/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute maquinaMoore.ecore#//Estado/actionName"/>
+    </genClasses>
+    <genClasses ecoreClass="maquinaMoore.ecore#//Evento">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute maquinaMoore.ecore#//Evento/name"/>
+    </genClasses>
+    <genClasses ecoreClass="maquinaMoore.ecore#//transicao">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference maquinaMoore.ecore#//transicao/origem"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference maquinaMoore.ecore#//transicao/destino"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference maquinaMoore.ecore#//transicao/evento"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute maquinaMoore.ecore#//transicao/Name"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

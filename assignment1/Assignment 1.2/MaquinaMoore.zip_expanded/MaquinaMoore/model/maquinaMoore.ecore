@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="maquinaMoore" nsURI="http://www.example.org/maquinaMoore" nsPrefix="maquinaMoore">
+  <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+    <details key="invocationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="settingDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="validationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+  </eAnnotations>
+  <eClassifiers xsi:type="ecore:EClass" name="Moore">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="initialStateMustExist uniqueInitialState atLeastTwoStates allEventsCovered"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="initialStateMustExist" value="Estado.allInstances()->includes(self.estadoInicial)"/>
+      <details key="uniqueInitialState" value="Moore.allInstances()->isUnique(m | m.estadoInicial)"/>
+      <details key="atLeastTwoStates" value="self.estado->size() >= 2"/>
+      <details key="allEventsCovered" value="self.transicao.evento->asSet() = self.evento->asSet()"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="evento" upperBound="-1"
+        eType="#//Evento" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="estado" upperBound="-1"
+        eType="#//Estado" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="estadoInicial" lowerBound="1"
+        eType="#//Estado"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="transicao" upperBound="-1"
+        eType="#//Transicao" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Estado">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="mustHaveName mustbeGreaterThan5Chars nameMustStartWithUppercase nameMustBeUnique mustBeTarget"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="mustHaveName" value="not self.name.oclIsUndefined()"/>
+      <details key="mustbeGreaterThan5Chars" value="self.name.size() >= 5"/>
+      <details key="nameMustStartWithUppercase" value="self.name.substring(1,1).toUpper().compareTo(self.name.substring(1,1))=0"/>
+      <details key="nameMustBeUnique" value="Estado.allInstances()->isUnique(e | e.name)"/>
+      <details key="mustBeTarget" value="Transicao.allInstances()->exists(t | t.destino = self)"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="action_Name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Evento">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="mustHaveName mustbeGreaterThan5Chars nameMustStartWithUppercase"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="mustHaveName" value="not self.name.oclIsUndefined()"/>
+      <details key="mustbeGreaterThan5Chars" value="self.name.size() >= 5"/>
+      <details key="nameMustStartWithUppercase" value="self.name.substring(1,1).toUpper().compareTo(self.name.substring(1,1))=0"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Transicao">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="mustHaveName mustbeGreaterThan5Chars nameMustStartWithUppercase mustHaveValidSourceAndTarget"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="mustHaveName" value="not self.name.oclIsUndefined()"/>
+      <details key="mustbeGreaterThan5Chars" value="self.name.size() >= 5"/>
+      <details key="nameMustStartWithUppercase" value="self.name.substring(1,1).toUpper().compareTo(self.name.substring(1,1))=0"/>
+      <details key="mustHaveValidSourceAndTarget" value="self.origem &lt;> null and self.destino &lt;> null"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="origem" eType="#//Estado"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="destino" eType="#//Estado"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="evento" eType="#//Evento"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+</ecore:EPackage>

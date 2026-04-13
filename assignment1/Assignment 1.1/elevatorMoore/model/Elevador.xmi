@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<elevator:Elevador
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:elevator="http://www.example.org/elevator"
+    xsi:schemaLocation="http://www.example.org/elevator elevator.ecore">
+  <estado name="Piso0"/>
+  <estado name="Piso1"/>
+  <estado name="Parado"/>
+  <evento name="Piso1_button"/>
+  <evento name="Piso0_button"/>
+  <evento name="Stop_button"/>
+  <transição
+      evento="//@evento.0"
+      origem="//@estado.0"
+      destino="//@estado.1"/>
+  <transição
+      evento="//@evento.1"
+      origem="//@estado.0"
+      destino="//@estado.0"/>
+  <transição
+      evento="//@evento.2"
+      origem="//@estado.0"
+      destino="//@estado.2"/>
+  <transição
+      evento="//@evento.1"
+      origem="//@estado.1"
+      destino="//@estado.0"/>
+  <transição
+      evento="//@evento.0"
+      origem="//@estado.1"
+      destino="//@estado.1"/>
+  <transição
+      evento="//@evento.2"
+      origem="//@estado.1"
+      destino="//@estado.2"/>
+  <transição
+      evento="//@evento.2"
+      origem="//@estado.2"
+      destino="//@estado.2"/>
+  <transição
+      evento="//@evento.1"
+      origem="//@estado.2"
+      destino="//@estado.0"/>
+  <transição
+      evento="//@evento.0"
+      origem="//@estado.2"
+      destino="//@estado.1"/>
+</elevator:Elevador>
